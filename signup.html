@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Donor Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1>Create an account</h1>
+            <p class="auth-subtitle">Sign up for Donor Management System</p>
+
+            <div id="signupError" class="alert alert-error"></div>
+
+            <form id="signupForm">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Your name" required />
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Password" required minlength="6" />
+                </div>
+                <div class="form-group">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm password" required minlength="6" />
+                </div>
+                <button type="submit" class="btn-block">Sign Up</button>
+            </form>
+
+            <p class="auth-footer">Already have an account? <a href="login.html">Log in</a></p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        redirectIfAuthed();
+
+        const signupForm = document.getElementById('signupForm');
+        const signupError = document.getElementById('signupError');
+
+        signupForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+
+            if (password !== confirmPassword) {
+                signupError.textContent = 'Passwords do not match.';
+                signupError.classList.add('show');
+                return;
+            }
+
+            const result = signup(name, email, password);
+            if (result.ok) {
+                window.location.href = 'home.html';
+            } else {
+                signupError.textContent = result.error;
+                signupError.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>

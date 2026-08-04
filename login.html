@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Donor Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <h1>Welcome back</h1>
+            <p class="auth-subtitle">Log in to Donor Management System</p>
+
+            <div id="loginError" class="alert alert-error"></div>
+
+            <form id="loginForm">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" placeholder="you@example.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Password" required />
+                </div>
+                <button type="submit" class="btn-block">Log In</button>
+            </form>
+
+            <p class="auth-footer">Don't have an account? <a href="signup.html">Sign up</a></p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script>
+        redirectIfAuthed();
+
+        const loginForm = document.getElementById('loginForm');
+        const loginError = document.getElementById('loginError');
+
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('email').value.trim();
+            const password = document.getElementById('password').value;
+
+            const result = login(email, password);
+            if (result.ok) {
+                window.location.href = 'home.html';
+            } else {
+                loginError.textContent = result.error;
+                loginError.classList.add('show');
+            }
+        });
+    </script>
+</body>
+</html>

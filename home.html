@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="navbar">
+        <div class="navbar-inner">
+            <div class="navbar-brand">Donor Management System</div>
+            <div class="navbar-user">
+                <span id="userGreeting"></span>
+                <button id="logoutBtn" class="btn-outline">Logout</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="card form-section">
+            <h2 id="formTitle">Add Donor</h2>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="donorName">Donor Name</label>
+                    <input type="text" id="donorName" placeholder="Donor Name" />
+                </div>
+                <div class="form-group">
+                    <label for="donorAge">Age</label>
+                    <input type="number" id="donorAge" placeholder="Age" />
+                </div>
+                <div class="form-group">
+                    <label for="donorBloodGroup">Blood Group</label>
+                    <input type="text" id="donorBloodGroup" placeholder="Blood Group" />
+                </div>
+                <div class="form-group">
+                    <label for="organDonated">Organ Donated</label>
+                    <input type="text" id="organDonated" placeholder="Organ Donated" />
+                </div>
+                <div class="form-group">
+                    <label for="donorContact">Contact No</label>
+                    <input type="text" id="donorContact" placeholder="Contact No" />
+                </div>
+                <div class="form-group">
+                    <label for="donorAddress">Address</label>
+                    <input type="text" id="donorAddress" placeholder="Address" />
+                </div>
+            </div>
+            <div id="donorFormError" class="alert alert-error"></div>
+            <button id="addDonorBtn">Add Donor</button>
+            <button id="cancelEditBtn" class="btn-outline" style="display:none;">Cancel</button>
+        </div>
+
+        <div class="card search-section">
+            <h2>Search Donor by Organ Needed</h2>
+            <div class="form-group">
+                <input type="text" id="searchOrgan" placeholder="Enter organ needed" />
+            </div>
+            <button id="searchBtn" class="btn-outline">Search</button>
+        </div>
+
+        <div class="card list-section">
+            <h2>Donors</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Blood Group</th>
+                        <th>Organ Donated</th>
+                        <th>Contact</th>
+                        <th>Address</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="donorList"></tbody>
+            </table>
+            <div id="emptyState" class="empty-state">No donors added yet.</div>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
